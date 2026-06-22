@@ -1,0 +1,342 @@
+{%- comment -%}
+  Section : Boutique Adultes / Enfants
+  Deux cartes de catégorie aux couleurs de marque (bleu #BFE3F2 / rose #F25C9A).
+  Responsive mobile / tablette / ordinateur.
+  Tous les textes, couleurs et liens sont éditables dans l'éditeur de thème.
+{%- endcomment -%}
+
+{%- assign s = section.settings -%}
+
+<style>
+  #shop-{{ section.id }} {
+    --bleu: {{ s.couleur_bleu }};
+    --rose: {{ s.couleur_rose }};
+    --bleu-fonce: {{ s.couleur_bleu_fonce }};
+    --rose-fonce: {{ s.couleur_rose_fonce }};
+    --texte: {{ s.couleur_texte }};
+    --texte-clair: {{ s.couleur_texte_clair }};
+    --rayon: {{ s.rayon_carte }}px;
+    --ombre: 0 18px 40px -18px rgba(27, 39, 51, 0.35);
+    padding: {{ s.padding_haut }}px clamp(20px, 5vw, 48px) {{ s.padding_bas }}px;
+  }
+
+  #shop-{{ section.id }} * { box-sizing: border-box; }
+
+  #shop-{{ section.id }} .shop__inner {
+    max-width: {{ s.largeur_max }}px;
+    margin: 0 auto;
+  }
+
+  #shop-{{ section.id }} .shop__head {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto clamp(36px, 6vw, 56px);
+  }
+
+  #shop-{{ section.id }} .shop__eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose-fonce);
+    background: rgba(242, 92, 154, 0.12);
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  #shop-{{ section.id }} .shop__title {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--texte);
+    margin: 0;
+  }
+
+  #shop-{{ section.id }} .shop__title span { color: var(--rose); }
+
+  #shop-{{ section.id }} .shop__subtitle {
+    margin-top: 14px;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    color: var(--texte-clair);
+  }
+
+  #shop-{{ section.id }} .shop__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(18px, 3vw, 32px);
+  }
+
+  #shop-{{ section.id }} .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--rayon);
+    padding: clamp(28px, 4vw, 44px);
+    min-height: 360px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--texte);
+    box-shadow: var(--ombre);
+    isolation: isolate;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+  }
+
+  #shop-{{ section.id }} .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(140% 120% at 80% 0%, rgba(255,255,255,0.55) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  #shop-{{ section.id }} .card--adultes { background: linear-gradient(160deg, #d7eefa 0%, var(--bleu) 100%); }
+  #shop-{{ section.id }} .card--enfants { background: linear-gradient(160deg, #ffd5e6 0%, var(--rose) 100%); }
+
+  #shop-{{ section.id }} .card:hover,
+  #shop-{{ section.id }} .card:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 55px -20px rgba(27, 39, 51, 0.45);
+  }
+
+  #shop-{{ section.id }} .card:focus-visible { outline: 3px solid var(--texte); outline-offset: 4px; }
+
+  #shop-{{ section.id }} .card__media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: calc(var(--rayon) - 12px);
+    margin-bottom: 20px;
+  }
+
+  #shop-{{ section.id }} .card__tag {
+    align-self: flex-start;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: auto;
+  }
+
+  #shop-{{ section.id }} .card--adultes .card__tag { color: var(--bleu-fonce); }
+  #shop-{{ section.id }} .card--enfants .card__tag { color: var(--rose-fonce); }
+
+  #shop-{{ section.id }} .card__emoji {
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    line-height: 1;
+    margin: 24px 0 6px;
+    filter: drop-shadow(0 8px 14px rgba(27,39,51,0.18));
+  }
+
+  #shop-{{ section.id }} .card__name {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  #shop-{{ section.id }} .card__desc {
+    margin-top: 8px;
+    font-size: 0.98rem;
+    color: rgba(28, 39, 51, 0.78);
+    max-width: 30ch;
+  }
+
+  #shop-{{ section.id }} .card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 26px;
+    border-radius: 999px;
+    color: #fff;
+    align-self: flex-start;
+    transition: gap 0.25s ease, background 0.25s ease;
+  }
+
+  #shop-{{ section.id }} .card--adultes .card__cta { background: var(--bleu-fonce); }
+  #shop-{{ section.id }} .card--enfants .card__cta { background: var(--rose-fonce); }
+  #shop-{{ section.id }} .card:hover .card__cta { gap: 16px; }
+  #shop-{{ section.id }} .card__cta svg { width: 18px; height: 18px; }
+
+  #shop-{{ section.id }} .shop__perks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 32px;
+    margin-top: clamp(32px, 5vw, 48px);
+    color: var(--texte-clair);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  #shop-{{ section.id }} .shop__perks span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #shop-{{ section.id }} .shop__perks .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--rose);
+  }
+  #shop-{{ section.id }} .shop__perks span:nth-child(even) .dot { background: var(--bleu-fonce); }
+
+  /* Tablette */
+  @media (max-width: 820px) {
+    #shop-{{ section.id }} .card { min-height: 320px; }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    #shop-{{ section.id }} .shop__grid { grid-template-columns: 1fr; }
+    #shop-{{ section.id }} .card { min-height: 0; padding: 26px 24px 28px; }
+    #shop-{{ section.id }} .card__emoji { margin-top: 18px; }
+    #shop-{{ section.id }} .card__cta { width: 100%; justify-content: center; }
+    #shop-{{ section.id }} .shop__perks { flex-direction: column; align-items: center; gap: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shop-{{ section.id }} .card,
+    #shop-{{ section.id }} .card__cta { transition: none; }
+  }
+</style>
+
+<section id="shop-{{ section.id }}" class="shop" aria-labelledby="shop-title-{{ section.id }}">
+  <div class="shop__inner">
+    <header class="shop__head">
+      {%- if s.eyebrow != blank -%}
+        <span class="shop__eyebrow">{{ s.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="shop__title" id="shop-title-{{ section.id }}">{{ s.titre }}</h2>
+      {%- if s.sous_titre != blank -%}
+        <p class="shop__subtitle">{{ s.sous_titre }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="shop__grid">
+      {%- comment -%} ----- Carte Adultes ----- {%- endcomment -%}
+      <a class="card card--adultes" href="{{ s.lien_adultes | default: '#' }}"
+         aria-label="{{ s.titre_adultes | escape }}">
+        {%- if s.image_adultes != blank -%}
+          <img class="card__media" src="{{ s.image_adultes | image_url: width: 800 }}"
+               alt="{{ s.titre_adultes | escape }}" loading="lazy" width="800" height="500">
+        {%- endif -%}
+        {%- if s.tag_adultes != blank -%}
+          <span class="card__tag">{{ s.tag_adultes }}</span>
+        {%- endif -%}
+        {%- if s.image_adultes == blank and s.emoji_adultes != blank -%}
+          <div class="card__emoji" aria-hidden="true">{{ s.emoji_adultes }}</div>
+        {%- endif -%}
+        <h3 class="card__name">{{ s.titre_adultes }}</h3>
+        {%- if s.desc_adultes != blank -%}
+          <p class="card__desc">{{ s.desc_adultes }}</p>
+        {%- endif -%}
+        <span class="card__cta">
+          {{ s.bouton_adultes }}
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+
+      {%- comment -%} ----- Carte Enfants ----- {%- endcomment -%}
+      <a class="card card--enfants" href="{{ s.lien_enfants | default: '#' }}"
+         aria-label="{{ s.titre_enfants | escape }}">
+        {%- if s.image_enfants != blank -%}
+          <img class="card__media" src="{{ s.image_enfants | image_url: width: 800 }}"
+               alt="{{ s.titre_enfants | escape }}" loading="lazy" width="800" height="500">
+        {%- endif -%}
+        {%- if s.tag_enfants != blank -%}
+          <span class="card__tag">{{ s.tag_enfants }}</span>
+        {%- endif -%}
+        {%- if s.image_enfants == blank and s.emoji_enfants != blank -%}
+          <div class="card__emoji" aria-hidden="true">{{ s.emoji_enfants }}</div>
+        {%- endif -%}
+        <h3 class="card__name">{{ s.titre_enfants }}</h3>
+        {%- if s.desc_enfants != blank -%}
+          <p class="card__desc">{{ s.desc_enfants }}</p>
+        {%- endif -%}
+        <span class="card__cta">
+          {{ s.bouton_enfants }}
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    {%- if s.afficher_perks -%}
+      <div class="shop__perks">
+        {%- if s.perk_1 != blank -%}<span><span class="dot"></span> {{ s.perk_1 }}</span>{%- endif -%}
+        {%- if s.perk_2 != blank -%}<span><span class="dot"></span> {{ s.perk_2 }}</span>{%- endif -%}
+        {%- if s.perk_3 != blank -%}<span><span class="dot"></span> {{ s.perk_3 }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Boutique Adultes/Enfants",
+  "tag": "section",
+  "class": "section-shop-categories",
+  "settings": [
+    { "type": "header", "content": "En-tête de section" },
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Nutrition quotidienne" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Choisissez votre boutique" },
+    { "type": "text", "id": "sous_titre", "label": "Sous-titre", "default": "Des formules pensées pour chaque âge. Sélectionnez la gamme qui vous correspond." },
+
+    { "type": "header", "content": "Carte Adultes" },
+    { "type": "image_picker", "id": "image_adultes", "label": "Image (optionnelle, remplace l'emoji)" },
+    { "type": "text", "id": "emoji_adultes", "label": "Emoji", "default": "🧑‍🦱" },
+    { "type": "text", "id": "tag_adultes", "label": "Badge", "default": "Pour tous les jours" },
+    { "type": "text", "id": "titre_adultes", "label": "Titre", "default": "Boutique Adultes" },
+    { "type": "textarea", "id": "desc_adultes", "label": "Description", "default": "Superaliments, vitamines et énergie pour soutenir votre quotidien." },
+    { "type": "text", "id": "bouton_adultes", "label": "Texte du bouton", "default": "Acheter" },
+    { "type": "url", "id": "lien_adultes", "label": "Lien" },
+
+    { "type": "header", "content": "Carte Enfants" },
+    { "type": "image_picker", "id": "image_enfants", "label": "Image (optionnelle, remplace l'emoji)" },
+    { "type": "text", "id": "emoji_enfants", "label": "Emoji", "default": "🧒" },
+    { "type": "text", "id": "tag_enfants", "label": "Badge", "default": "Adapté aux enfants" },
+    { "type": "text", "id": "titre_enfants", "label": "Titre", "default": "Boutique Enfants" },
+    { "type": "textarea", "id": "desc_enfants", "label": "Description", "default": "Des gummies gourmands et des nutriments essentiels à leur croissance." },
+    { "type": "text", "id": "bouton_enfants", "label": "Texte du bouton", "default": "Acheter" },
+    { "type": "url", "id": "lien_enfants", "label": "Lien" },
+
+    { "type": "header", "content": "Bandeau de réassurance" },
+    { "type": "checkbox", "id": "afficher_perks", "label": "Afficher le bandeau", "default": true },
+    { "type": "text", "id": "perk_1", "label": "Élément 1", "default": "Garantie 30 jours" },
+    { "type": "text", "id": "perk_2", "label": "Élément 2", "default": "Annulable à tout moment" },
+    { "type": "text", "id": "perk_3", "label": "Élément 3", "default": "Livraison offerte" },
+
+    { "type": "header", "content": "Couleurs" },
+    { "type": "color", "id": "couleur_bleu", "label": "Bleu (Adultes)", "default": "#BFE3F2" },
+    { "type": "color", "id": "couleur_bleu_fonce", "label": "Bleu foncé (bouton/texte)", "default": "#1B6F8C" },
+    { "type": "color", "id": "couleur_rose", "label": "Rose (Enfants)", "default": "#F25C9A" },
+    { "type": "color", "id": "couleur_rose_fonce", "label": "Rose foncé (bouton/texte)", "default": "#C23B73" },
+    { "type": "color", "id": "couleur_texte", "label": "Texte principal", "default": "#1C2733" },
+    { "type": "color", "id": "couleur_texte_clair", "label": "Texte secondaire", "default": "#5B6B7A" },
+
+    { "type": "header", "content": "Mise en page" },
+    { "type": "range", "id": "largeur_max", "min": 800, "max": 1400, "step": 20, "unit": "px", "label": "Largeur maximale", "default": 1180 },
+    { "type": "range", "id": "rayon_carte", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Arrondi des cartes", "default": 28 },
+    { "type": "range", "id": "padding_haut", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Marge haute", "default": 80 },
+    { "type": "range", "id": "padding_bas", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Marge basse", "default": 80 }
+  ],
+  "presets": [
+    { "name": "Boutique Adultes/Enfants" }
+  ]
+}
+{% endschema %}
