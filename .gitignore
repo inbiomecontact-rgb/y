@@ -1,12 +1,16 @@
 # Secrets — ne jamais committer la vraie clé API
 .env
 
-# Images générées
+# Images générées et dossiers de travail (artefacts, non versionnés)
 images/
+input/
+hero/
+hero2/
 *.png
 *.jpg
 *.jpeg
 *.webp
+urls.json
 
 # Python
 __pycache__/
