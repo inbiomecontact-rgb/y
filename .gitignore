@@ -6,10 +6,12 @@ images/
 input/
 hero/
 hero2/
+hero3/
 *.png
 *.jpg
 *.jpeg
 *.webp
+*.img
 urls.json
 
 # Python
