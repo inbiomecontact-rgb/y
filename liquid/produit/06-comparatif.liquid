@@ -1,0 +1,56 @@
+{% comment %}
+  TABLEAU COMPARATIF — Page produit (remplace custom_liquid_rKRJJq "Bümeur vs. les autres").
+  Le coût par jour de Bümeur est calculé automatiquement depuis le prix du produit (prix / 30 jours).
+{% endcomment %}
+
+{% assign p = all_products['bumeur-gummies'] %}
+
+<style>
+  .bm-cmp{--navy:#1E2A6B;--gris:#5A6676;background:#fff;padding:72px 20px;font-family:var(--font-body-family,'Work Sans',sans-serif);}
+  .bm-cmp__in{max-width:920px;margin:0 auto;}
+  .bm-cmp__head{text-align:center;margin-bottom:40px;}
+  .bm-cmp__eyebrow{color:#F25C9A;font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;}
+  .bm-cmp h2{color:var(--navy);font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:800;margin:14px 0 0;letter-spacing:-.01em;}
+  .bm-cmp__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .bm-cmp table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font-size:.95rem;}
+  .bm-cmp th,.bm-cmp td{padding:15px 16px;text-align:center;border-bottom:1px solid #EAEFF4;color:var(--gris);}
+  .bm-cmp th{font-weight:700;color:var(--navy);font-size:.95rem;}
+  .bm-cmp td:first-child,.bm-cmp th:first-child{text-align:left;font-weight:600;color:var(--navy);}
+  .bm-cmp .bm-cmp__hero{background:#FCEEF4;font-weight:700;color:var(--navy);}
+  .bm-cmp thead .bm-cmp__hero{background:#F25C9A;color:#fff;border-radius:14px 14px 0 0;}
+  .bm-cmp tbody tr:last-child .bm-cmp__hero{border-radius:0 0 14px 14px;}
+  .bm-cmp .ok{color:#1FA463;font-weight:800;}
+  .bm-cmp .ko{color:#C9CFD6;font-weight:700;}
+  .bm-cmp .st{color:#F7B23B;letter-spacing:.08em;font-size:.85rem;}
+</style>
+
+<section class="bm-cmp">
+  <div class="bm-cmp__in">
+    <div class="bm-cmp__head">
+      <span class="bm-cmp__eyebrow">Comparez avant de choisir</span>
+      <h2>Bümeur vs. le reste du placard</h2>
+    </div>
+
+    <div class="bm-cmp__scroll">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th class="bm-cmp__hero">Bümeur</th>
+            <th>Gélules classiques</th>
+            <th>Tisanes &amp; poudres</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Coût par jour</td><td class="bm-cmp__hero">≈ {{ p.price | divided_by: 30 | money }}</td><td>≈ 2,29&nbsp;€</td><td>≈ 3,99&nbsp;€</td></tr>
+          <tr><td>Goût apprécié des enfants</td><td class="bm-cmp__hero"><span class="st">★★★★★</span></td><td><span class="st">★★★</span></td><td><span class="st">★★</span></td></tr>
+          <tr><td>Sans eau ni préparation</td><td class="bm-cmp__hero"><span class="ok">✓</span></td><td><span class="ko">✗</span></td><td><span class="ko">✗</span></td></tr>
+          <tr><td>Sans sucre</td><td class="bm-cmp__hero"><span class="ok">✓</span></td><td><span class="ko">—</span></td><td><span class="ko">—</span></td></tr>
+          <tr><td>Adapté dès 4 ans</td><td class="bm-cmp__hero"><span class="ok">✓</span></td><td><span class="ko">✗</span></td><td><span class="ko">—</span></td></tr>
+          <tr><td>Safran, passiflore, GABA &amp; vitamine D2</td><td class="bm-cmp__hero"><span class="ok">✓</span></td><td><span class="ko">✗</span></td><td><span class="ko">✗</span></td></tr>
+          <tr><td>Livré chez vous tous les 30 jours</td><td class="bm-cmp__hero"><span class="ok">✓</span></td><td><span class="ko">✗</span></td><td><span class="ko">✗</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

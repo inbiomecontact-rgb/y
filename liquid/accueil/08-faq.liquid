@@ -1,0 +1,52 @@
+{% comment %}
+  FAQ — Page d'accueil (remplace custom_liquid_9V8JDj "Une dernière question ?").
+  Version courte : 5 questions. La FAQ complète vit sur la page produit.
+  Ton unifié en "vous" (l'actuelle mélange "tu" et "vous").
+{% endcomment %}
+
+<style>
+  .bm-faq{--navy:#1E2A6B;--gris:#5A6676;background:#fff;padding:72px 20px;font-family:var(--font-body-family,'Work Sans',sans-serif);}
+  .bm-faq__in{max-width:760px;margin:0 auto;}
+  .bm-faq__head{text-align:center;margin-bottom:36px;}
+  .bm-faq__eyebrow{color:#F25C9A;font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;}
+  .bm-faq h2{color:var(--navy);font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:800;margin:14px 0 10px;letter-spacing:-.01em;}
+  .bm-faq__sub{color:var(--gris);font-size:1rem;}
+  .bm-faq__sub a{color:#F25C9A;font-weight:600;text-decoration:none;}
+  .bm-faq details{border:1px solid #EAEFF4;border-radius:16px;background:#F7FAFC;margin-bottom:12px;overflow:hidden;}
+  .bm-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;color:var(--navy);font-weight:700;font-size:1.02rem;}
+  .bm-faq summary::-webkit-details-marker{display:none;}
+  .bm-faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:#FCEEF4;color:#D8447E;font-weight:700;display:flex;align-items:center;justify-content:center;transition:transform .2s;}
+  .bm-faq details[open] summary::after{transform:rotate(45deg);}
+  .bm-faq details p{margin:0;padding:0 22px 20px;color:var(--gris);line-height:1.65;font-size:.97rem;}
+</style>
+
+<section class="bm-faq">
+  <div class="bm-faq__in">
+    <div class="bm-faq__head">
+      <span class="bm-faq__eyebrow">FAQ</span>
+      <h2>Une dernière question&nbsp;?</h2>
+      <p class="bm-faq__sub">On vous répond vite. <a href="/pages/contact">Nous contacter →</a></p>
+    </div>
+
+    <details>
+      <summary>C'est quoi exactement, Bümeur&nbsp;?</summary>
+      <p>Des gummies au safran pensés pour aider votre enfant à rester concentré et de bonne humeur : safran, passiflore, GABA et vitamine D2, au bon goût de fruits rouges. Sans sucre, vegan, dès 4&nbsp;ans.</p>
+    </details>
+    <details>
+      <summary>Pour quel âge&nbsp;?</summary>
+      <p>Bümeur convient aux enfants à partir de 4&nbsp;ans, à raison de 2 gummies par jour. En cas de doute, demandez conseil à votre médecin ou à votre pharmacien.</p>
+    </details>
+    <details>
+      <summary>Au bout de combien de temps voit-on les effets&nbsp;?</summary>
+      <p>Cela varie d'un enfant à l'autre. Beaucoup de parents constatent un mieux après 2 à 4 semaines de prise régulière, à raison de 2 gummies par jour.</p>
+    </details>
+    <details>
+      <summary>Comment fonctionne l'abonnement&nbsp;?</summary>
+      <p>Vous n'avez rien à faire : tous les 30 jours, votre nouveau sachet arrive dans votre boîte aux lettres, livraison offerte. Vous pouvez suspendre ou annuler à tout moment, en un clic.</p>
+    </details>
+    <details>
+      <summary>Et si ça ne convient pas à mon enfant&nbsp;?</summary>
+      <p>Vous êtes couvert par notre garantie satisfait ou remboursé de 30 jours. Un message à notre service client et on s'occupe de tout.</p>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+{% comment %}
+  APERÇU PRODUIT — Page d'accueil (remplace custom_liquid_WXntTh "Le gummy tout-en-un").
+  Prix et lien récupérés dynamiquement depuis le produit.
+{% endcomment %}
+
+{% assign p = all_products['bumeur-gummies'] %}
+
+<style>
+  .bm-prod{--rose:#F25C9A;--roseD:#D8447E;--navy:#1E2A6B;--gris:#5A6676;background:#E6F3FB;padding:72px 20px;font-family:var(--font-body-family,'Work Sans',sans-serif);}
+  .bm-prod__in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+  .bm-prod__img{background:#fff;border-radius:24px;overflow:hidden;}
+  .bm-prod__img img{width:100%;display:block;}
+  .bm-prod__eyebrow{color:var(--rose);font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;}
+  .bm-prod h2{color:var(--navy);font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:800;letter-spacing:-.01em;margin:14px 0 22px;}
+  .bm-prod ul{list-style:none;margin:0 0 28px;padding:0;}
+  .bm-prod li{display:flex;gap:12px;align-items:flex-start;color:var(--navy);font-size:1.02rem;font-weight:500;padding:9px 0;}
+  .bm-prod li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:#1FA463;color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .bm-prod__price{color:var(--navy);font-size:1.15rem;font-weight:700;margin:0 0 18px;}
+  .bm-prod__price s{color:var(--gris);font-weight:500;margin-left:10px;}
+  .bm-prod__price small{display:block;color:var(--gris);font-weight:500;font-size:.88rem;margin-top:4px;}
+  .bm-prod__cta{display:inline-block;background:var(--rose);color:#fff;font-weight:700;font-size:1.05rem;padding:16px 36px;border-radius:999px;text-decoration:none;transition:background .2s;}
+  .bm-prod__cta:hover{background:var(--roseD);}
+  @media(max-width:860px){.bm-prod__in{grid-template-columns:1fr;gap:30px;}.bm-prod{padding:52px 20px;}}
+</style>
+
+<section class="bm-prod">
+  <div class="bm-prod__in">
+    <div class="bm-prod__img">
+      <img src="https://cdn.shopify.com/s/files/1/1047/8134/9204/files/file_0000000031a071f7aeb0f14388219fd9.png" alt="Pot de gummies Bümeur" loading="lazy" width="720" height="720">
+    </div>
+    <div>
+      <span class="bm-prod__eyebrow">Le gummy tout-en-un</span>
+      <h2>Tout ce qu'il faut pour bien vivre ses journées, dans 2 gummies.</h2>
+      <ul>
+        <li>Aide à la concentration, en classe comme aux devoirs</li>
+        <li>Contribue à une humeur positive au quotidien</li>
+        <li>Moins de tensions en fin de journée</li>
+        <li>Sans sucre — 5 calories par gummy, vegan</li>
+        <li>2 gummies par jour, dès 4&nbsp;ans</li>
+      </ul>
+      <p class="bm-prod__price">
+        {{ p.price | money }}
+        {% if p.compare_at_price > p.price %}<s>{{ p.compare_at_price | money }}</s>{% endif %}
+        <small>Soit environ {{ p.price | divided_by: 30 | money }} par jour. Livraison offerte.</small>
+      </p>
+      <a class="bm-prod__cta" href="{{ p.url | default: '/products/bumeur-gummies' }}">Commencer maintenant</a>
+    </div>
+  </div>
+</section>

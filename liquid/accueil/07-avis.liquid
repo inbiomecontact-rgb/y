@@ -1,0 +1,81 @@
+{% comment %}
+  AVIS CLIENTS — Page d'accueil.
+  Remplace le gros bloc d'avis actuel (custom_liquid_4PfDpE, 28 000 caractères, identique à celui
+  de la page produit). Sur l'accueil on garde une version courte : 6 avis + note globale.
+{% endcomment %}
+
+{% assign p = all_products['bumeur-gummies'] %}
+
+<style>
+  .bm-rev{--navy:#1E2A6B;--gris:#5A6676;background:#F7FAFC;padding:72px 20px;font-family:var(--font-body-family,'Work Sans',sans-serif);}
+  .bm-rev__in{max-width:1120px;margin:0 auto;}
+  .bm-rev__head{text-align:center;margin-bottom:44px;}
+  .bm-rev__eyebrow{color:#F25C9A;font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;}
+  .bm-rev h2{color:var(--navy);font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:800;margin:14px 0 10px;letter-spacing:-.01em;}
+  .bm-rev__note{color:var(--gris);font-size:1rem;}
+  .bm-rev__note b{color:#F7B23B;letter-spacing:.06em;}
+  .bm-rev__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .bm-rev__card{background:#fff;border:1px solid #EAEFF4;border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;}
+  .bm-rev__stars{color:#F7B23B;font-size:.85rem;letter-spacing:.1em;}
+  .bm-rev__card h3{color:var(--navy);font-size:1.02rem;font-weight:700;margin:0;}
+  .bm-rev__card p{color:var(--gris);font-size:.94rem;line-height:1.6;margin:0;flex:1;}
+  .bm-rev__who{color:var(--navy);font-size:.86rem;font-weight:600;}
+  .bm-rev__who span{color:#1FA463;font-weight:600;}
+  .bm-rev__cta{text-align:center;margin-top:40px;}
+  .bm-rev__btn{display:inline-block;background:#F25C9A;color:#fff;font-weight:700;font-size:1.02rem;padding:15px 34px;border-radius:999px;text-decoration:none;transition:background .2s;}
+  .bm-rev__btn:hover{background:#D8447E;}
+  @media(max-width:860px){.bm-rev__grid{grid-template-columns:1fr;}.bm-rev{padding:52px 20px;}}
+</style>
+
+<section class="bm-rev">
+  <div class="bm-rev__in">
+    <div class="bm-rev__head">
+      <span class="bm-rev__eyebrow">Avis vérifiés</span>
+      <h2>16&nbsp;248 familles ont adopté Bümeur.</h2>
+      <p class="bm-rev__note"><b>★★★★★</b>&nbsp;4,8/5 — d'après les avis de parents vérifiés</p>
+    </div>
+
+    <div class="bm-rev__grid">
+      <div class="bm-rev__card">
+        <span class="bm-rev__stars">★★★★★</span>
+        <h3>Des soirées plus calmes</h3>
+        <p>Après quelques semaines, une vraie différence chez mon fils en fin de journée. Il est moins à fleur de peau, plus posé au moment du coucher.</p>
+        <span class="bm-rev__who">Sophie T. <span>· Achat vérifié</span></span>
+      </div>
+      <div class="bm-rev__card">
+        <span class="bm-rev__stars">★★★★★</span>
+        <h3>Plus concentrée sur ses devoirs</h3>
+        <p>Ma fille décrochait complètement l'après-midi. Depuis qu'elle prend ses gummies, elle tient la distance et finit ses devoirs sereinement.</p>
+        <span class="bm-rev__who">Karim S. <span>· Achat vérifié</span></span>
+      </div>
+      <div class="bm-rev__card">
+        <span class="bm-rev__stars">★★★★★</span>
+        <h3>Mes enfants en redemandent</h3>
+        <p>J'avais l'habitude des compléments au goût médicamenteux que mes enfants refusaient. Là c'est l'inverse : ils me réclament leurs gummies chaque jour.</p>
+        <span class="bm-rev__who">Camille L. <span>· Achat vérifié</span></span>
+      </div>
+      <div class="bm-rev__card">
+        <span class="bm-rev__stars">★★★★★</span>
+        <h3>Fini la bataille des cachets</h3>
+        <p>Mes enfants refusaient les comprimés, c'était la guerre chaque matin. Avec les gummies, plus aucun problème : ils les prennent tout seuls.</p>
+        <span class="bm-rev__who">Nadia K. <span>· Achat vérifié</span></span>
+      </div>
+      <div class="bm-rev__card">
+        <span class="bm-rev__stars">★★★★★</span>
+        <h3>De meilleure humeur le matin</h3>
+        <p>Rien de magique, mais mon fils aborde ses journées avec plus d'entrain et de calme. C'est exactement ce que je cherchais pour lui.</p>
+        <span class="bm-rev__who">Manon G. <span>· Achat vérifié</span></span>
+      </div>
+      <div class="bm-rev__card">
+        <span class="bm-rev__stars">★★★★★</span>
+        <h3>Excellent rapport qualité-prix</h3>
+        <p>Je prenais d'autres marques plus chères et moins agréables. Bümeur fait le travail, coûte moins cher, et se prend avec plaisir.</p>
+        <span class="bm-rev__who">Julien D. <span>· Achat vérifié</span></span>
+      </div>
+    </div>
+
+    <div class="bm-rev__cta">
+      <a class="bm-rev__btn" href="{{ p.url | default: '/products/bumeur-gummies' }}">Essayer Bümeur 30 jours</a>
+    </div>
+  </div>
+</section>

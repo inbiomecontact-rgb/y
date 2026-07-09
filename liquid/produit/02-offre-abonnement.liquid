@@ -1,0 +1,69 @@
+{% comment %}
+  L'OFFRE / ABONNEMENT — Page produit, juste sous la boîte d'achat principale. (Nouvelle section.)
+  Rôle : expliquer l'abonnement de façon transparente (style Grüns) — c'est ce qui manque
+  aujourd'hui : le produit est "recurring" mais rien ne l'explique avant la FAQ.
+  Le bouton renvoie vers la boîte d'achat (ancre) : adaptez le href si besoin.
+{% endcomment %}
+
+{% assign p = all_products['bumeur-gummies'] %}
+
+<style>
+  .bm-offer{--navy:#1E2A6B;--gris:#5A6676;background:#fff;padding:64px 20px;font-family:var(--font-body-family,'Work Sans',sans-serif);}
+  .bm-offer__in{max-width:1120px;margin:0 auto;}
+  .bm-offer__head{text-align:center;margin-bottom:40px;}
+  .bm-offer__eyebrow{color:#F25C9A;font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;}
+  .bm-offer h2{color:var(--navy);font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:800;margin:14px 0 0;letter-spacing:-.01em;}
+  .bm-offer__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .bm-offer__card{background:#F7FAFC;border:1px solid #EAEFF4;border-radius:20px;padding:28px 24px;text-align:center;}
+  .bm-offer__ico{font-size:1.7rem;display:block;margin-bottom:14px;}
+  .bm-offer h3{color:var(--navy);font-size:1.02rem;font-weight:700;margin:0 0 8px;}
+  .bm-offer p{color:var(--gris);font-size:.92rem;line-height:1.55;margin:0;}
+  .bm-offer__bar{margin-top:36px;background:#1E2A6B;border-radius:22px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .bm-offer__bar p{color:#fff;font-size:1.05rem;margin:0;}
+  .bm-offer__bar p b{color:#C6E4F6;}
+  .bm-offer__bar small{display:block;color:#BFE3F2;opacity:.85;margin-top:4px;font-size:.85rem;}
+  .bm-offer__btn{flex:none;display:inline-block;background:#F25C9A;color:#fff;font-weight:700;font-size:1.02rem;padding:15px 34px;border-radius:999px;text-decoration:none;transition:background .2s;}
+  .bm-offer__btn:hover{background:#D8447E;}
+  @media(max-width:960px){.bm-offer__grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.bm-offer__grid{grid-template-columns:1fr;}.bm-offer__bar{justify-content:center;text-align:center;}}
+</style>
+
+<section class="bm-offer">
+  <div class="bm-offer__in">
+    <div class="bm-offer__head">
+      <span class="bm-offer__eyebrow">L'abonnement Bümeur</span>
+      <h2>Vous n'y pensez plus. Nous, si.</h2>
+    </div>
+
+    <div class="bm-offer__grid">
+      <div class="bm-offer__card">
+        <span class="bm-offer__ico">📦</span>
+        <h3>Livré tous les 30 jours</h3>
+        <p>Votre nouveau sachet arrive dans votre boîte aux lettres, pile quand le précédent se termine.</p>
+      </div>
+      <div class="bm-offer__card">
+        <span class="bm-offer__ico">💸</span>
+        <h3>Jusqu'à −52&nbsp;%</h3>
+        <p>Le tarif abonné, garanti à vie. Soit environ {{ p.price | divided_by: 30 | money }} par jour pour votre enfant.</p>
+      </div>
+      <div class="bm-offer__card">
+        <span class="bm-offer__ico">🚚</span>
+        <h3>Livraison offerte</h3>
+        <p>À chaque renouvellement, sans minimum de commande. Expédition sous 24 à 48&nbsp;h.</p>
+      </div>
+      <div class="bm-offer__card">
+        <span class="bm-offer__ico">✋</span>
+        <h3>Annulable en 1 clic</h3>
+        <p>Pause, report ou annulation quand vous voulez, depuis votre espace client. Sans conditions.</p>
+      </div>
+    </div>
+
+    <div class="bm-offer__bar">
+      <p>
+        <b>Garantie 30 jours, satisfait ou remboursé.</b>
+        <small>Testez Bümeur un mois entier. Si votre enfant n'y trouve pas son compte, on vous rembourse.</small>
+      </p>
+      <a class="bm-offer__btn" href="#MainProduct-{{ section.id }}" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Commencer maintenant</a>
+    </div>
+  </div>
+</section>

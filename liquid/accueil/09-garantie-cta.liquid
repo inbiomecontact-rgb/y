@@ -1,0 +1,34 @@
+{% comment %}
+  GARANTIE + CTA FINAL — Page d'accueil, dernière section avant le footer. (Nouvelle section.)
+{% endcomment %}
+
+{% assign p = all_products['bumeur-gummies'] %}
+
+<style>
+  .bm-gar{--navy:#1E2A6B;--gris:#5A6676;background:#FCEEF4;padding:72px 20px;font-family:var(--font-body-family,'Work Sans',sans-serif);}
+  .bm-gar__in{max-width:860px;margin:0 auto;text-align:center;}
+  .bm-gar__seal{width:76px;height:76px;border-radius:50%;background:#fff;border:2px solid #F25C9A;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 22px;}
+  .bm-gar h2{color:var(--navy);font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:800;margin:0 0 16px;letter-spacing:-.01em;}
+  .bm-gar p{color:var(--gris);font-size:1.05rem;line-height:1.65;max-width:36em;margin:0 auto 30px;}
+  .bm-gar__cta{display:inline-block;background:#F25C9A;color:#fff;font-weight:700;font-size:1.08rem;padding:17px 40px;border-radius:999px;text-decoration:none;transition:background .2s;}
+  .bm-gar__cta:hover{background:#D8447E;}
+  .bm-gar__pts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:24px;color:var(--navy);font-size:.9rem;font-weight:600;}
+</style>
+
+<section class="bm-gar">
+  <div class="bm-gar__in">
+    <div class="bm-gar__seal">🛡️</div>
+    <h2>Essayez Bümeur 30 jours, sans risque.</h2>
+    <p>
+      Si vous ne remarquez pas votre enfant plus concentré et de meilleure humeur,
+      on vous rembourse. Sans justificatif, sans discussion. Moins de 1&nbsp;% des
+      familles nous le demandent.
+    </p>
+    <a class="bm-gar__cta" href="{{ p.url | default: '/products/bumeur-gummies' }}">Récupérer mes 3 cadeaux + −52&nbsp;%</a>
+    <div class="bm-gar__pts">
+      <span>✓ Livraison offerte</span>
+      <span>✓ Annulable à tout moment</span>
+      <span>✓ Paiement 100&nbsp;% sécurisé</span>
+    </div>
+  </div>
+</section>

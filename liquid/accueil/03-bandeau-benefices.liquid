@@ -1,0 +1,29 @@
+{% comment %}
+  BANDEAU DÉFILANT — Page d'accueil, juste sous le hero. (Nouvelle section, style Grüns.)
+{% endcomment %}
+
+<style>
+  .bm-strip{background:#1E2A6B;overflow:hidden;padding:14px 0;font-family:var(--font-body-family,'Work Sans',sans-serif);}
+  .bm-strip__track{display:flex;width:max-content;animation:bmStrip 28s linear infinite;}
+  .bm-strip ul{display:flex;list-style:none;margin:0;padding:0;}
+  .bm-strip li{color:#fff;font-weight:700;font-size:.88rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:0 18px;display:flex;align-items:center;gap:18px;}
+  .bm-strip li::after{content:"✦";color:#F25C9A;font-size:.7rem;}
+  @keyframes bmStrip{to{transform:translateX(-50%);}}
+  @media(prefers-reduced-motion:reduce){.bm-strip__track{animation:none;}}
+</style>
+
+<div class="bm-strip" aria-hidden="true">
+  <div class="bm-strip__track">
+    {% for i in (1..2) %}
+    <ul>
+      <li>Sans sucre</li>
+      <li>Goût fruits rouges</li>
+      <li>Safran naturel</li>
+      <li>Vegan</li>
+      <li>Dès 4 ans</li>
+      <li>5 calories par gummy</li>
+      <li>Garantie 30 jours</li>
+    </ul>
+    {% endfor %}
+  </div>
+</div>

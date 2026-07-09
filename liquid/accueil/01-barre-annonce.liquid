@@ -1,0 +1,18 @@
+{% comment %}
+  BARRE D'ANNONCE — Page d'accueil + Page produit (groupe d'en-tête)
+  Remplace la barre actuelle "Jusqu'à -52% + livraison offerte".
+  ⚠️ Supprimer ensuite la 2e bannière promo identique plus bas dans la page
+  (doublon actuel : custom_liquid_66t9RR sur l'accueil, custom_liquid_iXpr48 sur la page produit).
+{% endcomment %}
+
+<style>
+  .bm-annonce{background:#1E2A6B;color:#fff;font-family:var(--font-body-family,'Work Sans',sans-serif);text-align:center;padding:10px 16px;font-size:.9rem;letter-spacing:.02em;}
+  .bm-annonce strong{color:#C6E4F6;font-weight:700;}
+  .bm-annonce span{opacity:.85;}
+  @media(max-width:600px){.bm-annonce{font-size:.82rem;}}
+</style>
+
+<div class="bm-annonce">
+  <strong>Offre d'été : jusqu'à −52&nbsp;% + livraison offerte</strong>
+  <span>&nbsp;·&nbsp;Garantie 30 jours, satisfait ou remboursé</span>
+</div>

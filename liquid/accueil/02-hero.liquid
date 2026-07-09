@@ -1,0 +1,55 @@
+{% comment %}
+  HERO — Page d'accueil (remplace custom_liquid_RhMM6J "Votre enfant, enfin plus calme & concentré.")
+  Rôle : faire le pont avec le mini-jeu (3 cadeaux gagnés) et envoyer vers la page produit.
+  L'image : remplacer l'URL du visuel par votre photo lifestyle (enfant souriant + pot Bümeur).
+{% endcomment %}
+
+{% assign p = all_products['bumeur-gummies'] %}
+
+<style>
+  .bm-hero{--rose:#F25C9A;--roseD:#D8447E;--navy:#1E2A6B;--gris:#5A6676;background:#FCEEF4;font-family:var(--font-body-family,'Work Sans',sans-serif);padding:56px 20px 64px;}
+  .bm-hero__in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+  .bm-hero__badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--rose);color:var(--roseD);font-weight:700;font-size:.9rem;padding:9px 18px;border-radius:999px;}
+  .bm-hero__badge small{display:block;}
+  .bm-hero__note{margin:10px 0 0;color:var(--gris);font-size:.9rem;}
+  .bm-hero h1{margin:22px 0 16px;color:var(--navy);font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.12;font-weight:800;letter-spacing:-.015em;}
+  .bm-hero h1 em{font-style:normal;color:var(--rose);}
+  .bm-hero__sub{color:var(--gris);font-size:1.08rem;line-height:1.6;max-width:34em;margin:0 0 28px;}
+  .bm-hero__cta{display:inline-block;background:var(--rose);color:#fff;font-weight:700;font-size:1.08rem;padding:17px 38px;border-radius:999px;text-decoration:none;transition:background .2s;}
+  .bm-hero__cta:hover{background:var(--roseD);}
+  .bm-hero__trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--navy);font-size:.9rem;font-weight:600;align-items:center;}
+  .bm-hero__trust b{color:#F7B23B;letter-spacing:.05em;}
+  .bm-hero__img{border-radius:24px;overflow:hidden;background:#E6F3FB;}
+  .bm-hero__img img{width:100%;height:100%;object-fit:cover;display:block;}
+  @media(max-width:860px){.bm-hero__in{grid-template-columns:1fr;gap:32px;}.bm-hero{padding:36px 20px 48px;}.bm-hero__img{order:-1;max-height:340px;}}
+</style>
+
+<section class="bm-hero">
+  <div class="bm-hero__in">
+    <div>
+      <span class="bm-hero__badge">🎁&nbsp;Bravo, vos 3 cadeaux sont réservés</span>
+      <p class="bm-hero__note">Ils seront ajoutés automatiquement à votre première commande.</p>
+
+      <h1>Concentré à l'école.<br><em>De bonne humeur</em> à la maison.</h1>
+
+      <p class="bm-hero__sub">
+        Bümeur, ce sont 2 gummies par jour au safran et à la passiflore, au bon goût
+        de fruits rouges. Pensés pour aider les enfants dès 4&nbsp;ans à rester attentifs
+        en classe et à aborder leurs journées du bon pied.
+      </p>
+
+      <a class="bm-hero__cta" href="{{ p.url | default: '/products/bumeur-gummies' }}">Je récupère mes 3 cadeaux</a>
+
+      <div class="bm-hero__trust">
+        <span><b>★★★★★</b>&nbsp;4,8/5</span>
+        <span>16&nbsp;248 familles</span>
+        <span>Sans sucre</span>
+        <span>Vegan</span>
+        <span>Dès 4&nbsp;ans</span>
+      </div>
+    </div>
+    <div class="bm-hero__img">
+      <img src="https://cdn.shopify.com/s/files/1/1047/8134/9204/files/v3_1080.png" alt="Gummies Bümeur au safran, goût fruits rouges, pour enfants dès 4 ans" loading="eager" width="720" height="720">
+    </div>
+  </div>
+</section>
